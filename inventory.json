@@ -1,0 +1,58 @@
+{
+  "filaments": [
+    {
+      "id": 1,
+      "sku": "PLA-BLK-01",
+      "material": "PLA",
+      "vendor": "Prusa Research",
+      "color": "Galaxy Black",
+      "hex_code": "#1a1a1a",
+      "weight_g": 750,
+      "tare_weight_g": 220,
+      "price_per_kg": 24.99,
+      "diameter": 1.75,
+      "shelf": "A-01",
+      "min_stock": 200,
+      "nozzle_temp": 215,
+      "bed_temp": 60,
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "sku": "PETG-WHT-01",
+      "material": "PETG",
+      "vendor": "Prusament",
+      "color": "Signal White",
+      "hex_code": "#ffffff",
+      "weight_g": 150,
+      "tare_weight_g": 220,
+      "price_per_kg": 29.99,
+      "diameter": 1.75,
+      "shelf": "B-04",
+      "min_stock": 300,
+      "nozzle_temp": 240,
+      "bed_temp": 80,
+      "status": "active",
+      "created_at": "2024-01-05T00:00:00.000Z"
+    }
+  ],
+  "logs": [
+    {
+      "id": 1,
+      "filament_id": 1,
+      "type": "remove",
+      "amount": 50,
+      "notes": "Benchy test print",
+      "timestamp": "2024-03-01T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "filament_id": 2,
+      "type": "remove",
+      "amount": 120,
+      "notes": "Large enclosure part",
+      "timestamp": "2024-03-02T14:30:00.000Z"
+    }
+  ]
+}

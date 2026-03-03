@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-primary: #4f008c;
+  --color-brand-yellow: #ffd85c;
+  --color-brand-mint: #55f9bd;
+  --color-brand-pink: #ff4579;
+  --color-brand-gray: #919289;
+
+  --shadow-premium: 0 20px 40px -12px rgba(79, 0, 140, 0.12);
+  --shadow-glow: 0 0 20px rgba(85, 249, 189, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-[#FDFDFD] text-brand-primary antialiased selection:bg-brand-primary selection:text-white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-premium;
+  }
+
+  .brand-gradient {
+    background: linear-gradient(135deg, #4f008c 0%, #7c3aed 100%);
+  }
+
+  .brand-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-zinc-200 rounded-full hover:bg-zinc-300 transition-colors;
+}

@@ -1,20 +1,42 @@
 {
-  "name": "filamentflow---3d-printing-inventory-manager",
+  "name": "filament-flow",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "tsx server.ts",
     "build": "vite build",
-    "preview": "vite preview"
+    "start": "node server.ts",
+    "lint": "eslint src"
   },
   "dependencies": {
-
+    "@vercel/postgres": "^0.10.0",
+    "clsx": "^2.1.1",
+    "express": "^4.19.2",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^0.378.0",
+    "motion": "^11.1.7",
+    "qrcode.react": "^3.1.0",
+    "react": "^18",
+    "react-dom": "^18",
+    "recharts": "^2.12.7",
+    "tailwind-merge": "^2.3.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "@types/express": "^4.17.21",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "eslint": "^8",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.10.1",
+    "typescript": "^5",
+    "vite": "^5.2.11"
   }
 }

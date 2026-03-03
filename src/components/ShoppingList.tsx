@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
-import { ShoppingCart, ExternalLink, AlertTriangle, TrendingUp, Package } from 'lucide-react';
+import { ShoppingCart, AlertTriangle, TrendingUp, Package } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { Filament, InventoryLog } from '../types';
-import { cn } from '../lib/utils';
 
 export function ShoppingList() {
   const [filaments, setFilaments] = useState<Filament[]>([]);
@@ -20,11 +19,8 @@ export function ShoppingList() {
     });
   }, []);
 
-  // 1. Low Stock Items (Immediate Needs)
   const lowStockItems = filaments.filter(f => f.weight_g <= f.min_stock && f.status !== 'empty');
 
-  // 2. High Usage Items (Recommendations)
-  // Calculate usage in the last 30 days
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
@@ -59,7 +55,6 @@ export function ShoppingList() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {/* Urgent: Low Stock */}
         <div className="space-y-6">
           <div className="flex items-center gap-3 px-2">
             <AlertTriangle className="w-5 h-5 text-brand-pink" />
@@ -82,40 +77,23 @@ export function ShoppingList() {
                   className="bg-white p-6 rounded-[2.5rem] border border-zinc-200/60 shadow-sm flex items-center justify-between group hover:shadow-premium transition-all"
                 >
                   <div className="flex items-center gap-4">
-                    <div 
-                      className="w-12 h-12 rounded-2xl border-4 border-white shadow-lg ring-1 ring-zinc-100"
-                      style={{ backgroundColor: f.hex_code }}
-                    />
+                    <div className="w-12 h-12 rounded-2xl border-4 border-white shadow-lg ring-1 ring-zinc-100" style={{ backgroundColor: f.hex_code }} />
                     <div>
                       <h4 className="text-sm font-black text-brand-primary uppercase tracking-tight">{f.vendor}</h4>
                       <p className="text-[10px] text-brand-gray font-black uppercase tracking-widest">{f.material} &bull; {f.color}</p>
-                      <p className="text-[10px] text-brand-pink font-black uppercase tracking-widest mt-1">
-                        Only {f.weight_g}g remaining
-                      </p>
+                      <p className="text-[10px] text-brand-pink font-black uppercase tracking-widest mt-1">Only {f.weight_g}g remaining</p>
                     </div>
                   </div>
                   
-                  {f.purchase_url ? (
-                    <a 
-                      href={f.purchase_url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="brand-gradient p-4 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform"
-                    >
-                      <ShoppingCart className="w-5 h-5" />
-                    </a>
-                  ) : (
-                    <div className="bg-zinc-100 p-4 rounded-2xl text-zinc-400 cursor-not-allowed">
-                      <ShoppingCart className="w-5 h-5" />
-                    </div>
-                  )}
+                  <a href={f.purchase_url || `https://www.google.com/search?q=${encodeURIComponent(f.vendor + ' ' + f.material + ' ' + f.color + ' filament')}`} target="_blank" rel="noreferrer" className="brand-gradient p-4 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform">
+                    <ShoppingCart className="w-5 h-5" />
+                  </a>
                 </motion.div>
               ))
             )}
           </div>
         </div>
 
-        {/* Recommended: High Usage */}
         <div className="space-y-6">
           <div className="flex items-center gap-3 px-2">
             <TrendingUp className="w-5 h-5 text-brand-mint" />
@@ -138,39 +116,17 @@ export function ShoppingList() {
                   className="bg-white p-6 rounded-[2.5rem] border border-zinc-200/60 shadow-sm flex items-center justify-between group hover:shadow-premium transition-all"
                 >
                   <div className="flex items-center gap-4">
-                    <div 
-                      className="w-12 h-12 rounded-2xl border-4 border-white shadow-lg ring-1 ring-zinc-100"
-                      style={{ backgroundColor: f.hex_code }}
-                    />
+                    <div className="w-12 h-12 rounded-2xl border-4 border-white shadow-lg ring-1 ring-zinc-100" style={{ backgroundColor: f.hex_code }} />
                     <div>
                       <h4 className="text-sm font-black text-brand-primary uppercase tracking-tight">{f.vendor}</h4>
                       <p className="text-[10px] text-brand-gray font-black uppercase tracking-widest">{f.material} &bull; {f.color}</p>
-                      <p className="text-[10px] text-brand-mint font-black uppercase tracking-widest mt-1">
-                        {usageStats[f.id].toFixed(0)}g used this month
-                      </p>
+                      <p className="text-[10px] text-brand-mint font-black uppercase tracking-widest mt-1">{usageStats[f.id].toFixed(0)}g used this month</p>
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-2">
-                    {f.purchase_url && (
-                      <a 
-                        href={f.purchase_url} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="bg-zinc-100 p-4 rounded-2xl text-brand-gray hover:text-brand-primary hover:bg-white hover:shadow-sm transition-all"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                      </a>
-                    )}
-                    <a 
-                      href={f.purchase_url || `https://www.google.com/search?q=${encodeURIComponent(f.vendor + ' ' + f.material + ' ' + f.color + ' filament')}`}
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="brand-gradient p-4 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform"
-                    >
-                      <ShoppingCart className="w-5 h-5" />
-                    </a>
-                  </div>
+                  <a href={f.purchase_url || `https://www.google.com/search?q=${encodeURIComponent(f.vendor + ' ' + f.material + ' ' + f.color + ' filament')}`} target="_blank" rel="noreferrer" className="brand-gradient p-4 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform">
+                    <ShoppingCart className="w-5 h-5" />
+                  </a>
                 </motion.div>
               ))
             )}

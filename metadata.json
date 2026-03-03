@@ -1,0 +1,7 @@
+{
+  "name": "FilamentFlow",
+  "description": "Premium 3D printing filament inventory management system with QR scanning and smart analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
